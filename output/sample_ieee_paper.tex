@@ -1,0 +1,67 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% IEEE conference typography (BibTeX logo macro — raw to avoid Jinja brace parsing)
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{ Machine Learning Approaches for Energy-Efficient Edge Computing }
+
+\author{
+\IEEEauthorblockN{Jane Smith}
+\and
+\IEEEauthorblockN{John Doe}
+\and
+\IEEEauthorblockN{Alice Chen}
+}
+
+\maketitle
+
+\begin{abstract}
+Edge computing pushes inference closer to data sources but faces strict power budgets. This paper surveys lightweight machine learning models and quantization strategies for energy-efficient deployment on resource-constrained edge devices. We compare accuracy, latency, and power consumption across three hardware platforms and propose a simple selection framework for practitioners.
+\end{abstract}
+
+\begin{IEEEkeywords}
+edge computing, machine learning, quantization, energy efficiency
+\end{IEEEkeywords}
+
+\section{ Introduction }
+The proliferation of Internet of Things (IoT) devices has increased demand for on-device
+intelligence. Traditional cloud-only inference introduces latency and privacy concerns.
+Edge nodes must balance model accuracy with milliwatt-level power envelopes.
+
+\section{ Literature Review }
+Prior work on neural network pruning and knowledge distillation demonstrates significant
+model compression with modest accuracy loss. MobileNets and EfficientNet families remain
+popular baselines for embedded vision tasks.
+
+\section{ Methodology }
+We evaluate INT8 post-training quantization, dynamic range calibration, and structured
+pruning on ResNet-18 and MobileNetV2. Experiments run on Raspberry Pi 4, NVIDIA Jetson Nano,
+and an ARM Cortex-M7 microcontroller with CMSIS-NN kernels.
+
+\section{ Results }
+Quantized MobileNetV2 achieves 94.2\% of FP32 accuracy on CIFAR-10 while reducing inference
+energy by 41\% on the Jetson platform. Latency improves by 2.1x relative to full-precision
+models without custom accelerators.
+
+\section{ Conclusion }
+Practitioners should match model architecture to hardware capabilities and adopt quantization
+early in the deployment pipeline. Future work includes federated learning on heterogeneous
+edge clusters.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

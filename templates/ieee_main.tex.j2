@@ -1,0 +1,61 @@
+{{ documentclass_declaration }}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% IEEE conference typography (BibTeX logo macro — raw to avoid Jinja brace parsing)
+{% raw %}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+{% endraw %}
+
+\begin{document}
+
+\title{ {{- title -}} }
+
+\author{
+{{ authors_latex }}
+}
+
+\maketitle
+
+\begin{abstract}
+{{ abstract }}
+\end{abstract}
+
+\begin{IEEEkeywords}
+{{ keywords }}
+\end{IEEEkeywords}
+
+{% for section in sections %}
+{% if not section.omit_section_heading %}
+{% if section.unnumbered %}
+\section*{ {{- section.title -}} }
+{% elif section.level == 2 %}
+\subsection{ {{- section.title -}} }
+{% elif section.level >= 3 %}
+\subsubsection{ {{- section.title -}} }
+{% else %}
+\section{ {{- section.title -}} }
+{% endif %}
+{% endif %}
+{% for block in section.content_blocks %}
+{% if block.kind == 'paragraph' %}
+{{ block.text }}
+
+{% elif block.kind == 'equation' %}
+{{ block.latex | safe }}
+
+{% elif block.kind == 'algorithm' %}
+{{ block.latex | safe }}
+
+{% endif %}
+{% endfor %}
+{% endfor %}
+
+\end{document}

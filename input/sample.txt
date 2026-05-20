@@ -1,0 +1,51 @@
+Machine Learning Approaches for Energy-Efficient Edge Computing
+
+Jane Smith, John Doe, Alice Chen
+Department of Computer Science, Example University
+jane.smith@example.edu
+
+Abstract
+
+Edge computing pushes inference closer to data sources but faces strict power budgets.
+This paper surveys lightweight machine learning models and quantization strategies for
+energy-efficient deployment on resource-constrained edge devices. We compare accuracy,
+latency, and power consumption across three hardware platforms and propose a simple
+selection framework for practitioners.
+
+Keywords: edge computing, machine learning, quantization, energy efficiency
+
+Introduction
+
+The proliferation of Internet of Things (IoT) devices has increased demand for on-device
+intelligence. Traditional cloud-only inference introduces latency and privacy concerns.
+Edge nodes must balance model accuracy with milliwatt-level power envelopes.
+
+Literature Review
+
+Prior work on neural network pruning and knowledge distillation demonstrates significant
+model compression with modest accuracy loss. MobileNets and EfficientNet families remain
+popular baselines for embedded vision tasks.
+
+Methodology
+
+We evaluate INT8 post-training quantization, dynamic range calibration, and structured
+pruning on ResNet-18 and MobileNetV2. Experiments run on Raspberry Pi 4, NVIDIA Jetson Nano,
+and an ARM Cortex-M7 microcontroller with CMSIS-NN kernels.
+
+Results
+
+Quantized MobileNetV2 achieves 94.2% of FP32 accuracy on CIFAR-10 while reducing inference
+energy by 41% on the Jetson platform. Latency improves by 2.1x relative to full-precision
+models without custom accelerators.
+
+Conclusion
+
+Practitioners should match model architecture to hardware capabilities and adopt quantization
+early in the deployment pipeline. Future work includes federated learning on heterogeneous
+edge clusters.
+
+References
+
+[1] A. Howard et al., "Searching for MobileNetV3," Proc. IEEE/CVF ICCV, 2019.
+[2] J. Lin et al., "MCUNet: Tiny Deep Learning on IoT Devices," Proc. NeurIPS, 2020.
+[3] S. Han et al., "Deep Compression: Compressing Deep Neural Networks," ICLR, 2016.

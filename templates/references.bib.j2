@@ -1,0 +1,5 @@
+{% for ref in references %}
+@misc{ {{- ref.key -}},
+  note = {{ ref.note_json }}
+}
+{% endfor %}

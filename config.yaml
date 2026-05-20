@@ -1,0 +1,41 @@
+# IEEE Paper Converter — configuration
+project:
+  name: ieee-paper-converter
+  version: "1.0.0"
+
+paths:
+  input_dir: input
+  output_dir: output
+  templates_dir: templates
+  build_dir: output/build
+
+latex:
+  document_class: IEEEtran
+  class_options:
+    - conference
+  compiler: pdflatex
+  bibtex: true
+  compile_passes: 2
+
+formatting:
+  max_authors_display: 6
+  abstract_max_words: 250
+  keywords_max: 10
+  column_sep_inch: 0.25
+
+ai:
+  enabled: false
+  provider: ollama
+  base_url: http://localhost:11434
+  model: mistral
+  timeout_seconds: 120
+  features:
+    section_correction: true
+    abstract_rewrite: false
+    grammar_cleanup: false
+    citation_cleanup: true
+
+logging:
+  level: INFO
+  color: true
+  file: output/converter.log
